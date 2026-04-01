@@ -38,6 +38,7 @@ import kotlin.io.encoding.ExperimentalEncodingApi
 
 @NoLiveLiterals
 class RadareOffsetFinder(context: Context) {
+    private val appContext = context.applicationContext
     companion object {
         private const val TAG = "RadareOffsetFinder"
         private const val RADARE2_URL = "https://github.com/devnoname120/radare2/releases/download/5.9.8-android-aln/radare2-5.9.9-android-aarch64-aln.tar.gz"
@@ -116,6 +117,10 @@ class RadareOffsetFinder(context: Context) {
 
         fun isSdpOffsetAvailable(): Boolean {
             val sharedPreferences = ServiceManager.getService()?.applicationContext?.getSharedPreferences("settings", Context.MODE_PRIVATE) // ik not good practice- too lazy
+            if (sharedPreferences?.getBoolean("no_root_mode", false) == true) {
+                Log.d(TAG, "No-root mode enabled, returning false for SDP offset.")
+                return false
+            }
             if (sharedPreferences?.getBoolean("skip_setup", false) == true) {
                 Log.d(TAG, "Setup skipped, returning true for SDP offset.")
                 return true
@@ -160,8 +165,12 @@ class RadareOffsetFinder(context: Context) {
 
 
     fun isHookOffsetAvailable(): Boolean {
-        Log.d(TAG, "Setup Skipped? " + ServiceManager.getService()?.applicationContext?.getSharedPreferences("settings", Context.MODE_PRIVATE)?.getBoolean("skip_setup", false).toString())
-        if (ServiceManager.getService()?.applicationContext?.getSharedPreferences("settings", Context.MODE_PRIVATE)?.getBoolean("skip_setup", false) == true) {
+        val prefs = appContext.getSharedPreferences("settings", Context.MODE_PRIVATE)
+        if (prefs.getBoolean("no_root_mode", false)) {
+            Log.d(TAG, "No-root mode enabled, returning true for hook offset check.")
+            return true
+        }
+        if (prefs.getBoolean("skip_setup", false)) {
             Log.d(TAG, "Setup skipped, returning true.")
             return true
         }

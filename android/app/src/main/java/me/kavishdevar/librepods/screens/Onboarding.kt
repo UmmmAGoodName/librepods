@@ -269,6 +269,48 @@ fun Onboarding(navController: NavController, activityContext: Context) {
                                 )
                             }
                         }
+
+                        Spacer(modifier = Modifier.height(12.dp))
+
+                        Button(
+                            onClick = {
+                                val sharedPreferences = activityContext.getSharedPreferences("settings", android.content.Context.MODE_PRIVATE)
+                                sharedPreferences.edit { putBoolean("no_root_mode", true) }
+                                navController.navigate("settings") {
+                                    popUpTo("onboarding") { inclusive = true }
+                                }
+                            },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(50.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = backgroundColor,
+                                contentColor = accentColor
+                            ),
+                            shape = RoundedCornerShape(8.dp),
+                        ) {
+                            Text(
+                                stringResource(R.string.continue_without_root),
+                                style = TextStyle(
+                                    fontSize = 16.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    fontFamily = FontFamily(Font(R.font.sf_pro))
+                                ),
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        Text(
+                            text = stringResource(R.string.no_root_features_notice),
+                            style = TextStyle(
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Normal,
+                                textAlign = TextAlign.Center,
+                                fontFamily = FontFamily(Font(R.font.sf_pro)),
+                                color = textColor.copy(alpha = 0.5f)
+                            )
+                        )
                     } else {
                         StatusIcon(if (hasStarted) progressState else RadareOffsetFinder.ProgressState.Idle, isDarkTheme)
 

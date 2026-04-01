@@ -191,6 +191,8 @@
     <string name="root_access_required">Root Access Required</string>
     <string name="this_app_needs_root_access_to_hook_onto_the_bluetooth_library">This app needs root access to hook onto the Bluetooth library</string>
     <string name="root_access_denied">Root access was denied. Please grant root permissions.</string>
+    <string name="continue_without_root">Continue without root</string>
+    <string name="no_root_features_notice">Without root, hearing aid, transparency customization, and Bluetooth multipoint will not be available. Basic features work on ColorOS/OxygenOS 16, Android 16 QPR3, and Android 17+.</string>
     <string name="troubleshooting_steps">Troubleshooting Steps</string>
     <string name="hearing_test_value_instruction">Please enter the loss values in dbHL</string>
     <string name="about">About</string>
